@@ -7,7 +7,6 @@ function App() {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-  
     if (!searchText.trim()) {
       setBooks([]);
       return;
@@ -16,16 +15,15 @@ function App() {
     const timerId = setTimeout(() => {
       const fetchBooks = async () => {
         try {
-    
           const response = await axios.get(
-            "https://www.googleapis.com/books/v1/volumes",
+            "https://openlibrary.org/search.json",
             {
               params: {
                 q: searchText,
               },
             }
           );
-          setBooks(response.data.items || []);
+          setBooks(response.data.docs || []);
         } catch (error) {
           console.error("Error fetching books:", error);
         }
@@ -51,7 +49,7 @@ function App() {
 
       <ul>
         {books.map((book) => (
-          <li key={book.id}>{book.volumeInfo.title}</li>
+          <li key={book.key}>{book.title}</li>
         ))}
       </ul>
     </div>
